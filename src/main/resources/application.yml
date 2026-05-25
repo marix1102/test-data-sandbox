@@ -1,0 +1,21 @@
+server:
+  port: 8081                       # 後端服務啟動的連接埠 (預設為 8081)
+  servlet:
+    context-path: /                # 專案的根路徑，若改為 /api-v1，所有網址前面都要加 /api-v1
+  error:
+    include-message: always        # Spring Boot 3 預設隱藏錯誤訊息，開啟此項可讓前端看見 Validation 阻擋原因
+
+spring:
+  application:
+    name: demo-api                 # 專案微服務名稱
+
+  # Jackson 序列化配置（處理 JSON 格式）
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss # 統一全域的日期輸出格式
+    time-zone: GMT+8               # 設定時區為台北/北京時區
+
+
+logging:
+  level:
+    root: info                     # 全域日誌級別
+    com.example.demo: debug        # 專案程式碼級別設為 debug，方便開發時在控制台看見詳細 log
